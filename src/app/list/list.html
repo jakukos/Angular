@@ -1,0 +1,13 @@
+<div>
+  <input #pole type="text" placeholder="Wpisz tekst">
+  <button (click)="dodaj(pole.value); pole.value = ''">Dodaj</button>
+
+  <ul>
+    @for (element of elementy; track $index) {
+      <li>
+        {{ element }}
+        <a href="#" (click)="usun($index); $event.preventDefault()">usuń</a>
+      </li>
+    }
+  </ul>
+</div>

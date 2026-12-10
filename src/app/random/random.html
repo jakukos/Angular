@@ -1,0 +1,13 @@
+<div>
+  <p>Zakres: 1 - {{ max() }}</p>
+  <button (click)="generuj()">Losuj</button>
+
+  @if (liczba > 0) {
+    <p>Wylosowana liczba: {{ liczba }}</p>
+    @if (liczba <= 0.5 * max()) {
+      <p class="zielony">Liczba jest mniejsza lub równa połowie zakresu</p>
+    } @else {
+      <p class="czerwony">Liczba jest większa od połowy zakresu</p>
+    }
+  }
+</div>
