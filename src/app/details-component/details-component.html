@@ -1,0 +1,22 @@
+<h2>Dane meteorologiczne – lokalizacja {{ id }}</h2>
+
+@if (pomiary.length > 0) {
+  <table>
+    <tr>
+      <th>Data</th>
+      <th>Temperatura</th>
+      <th>Wilgotność</th>
+      <th>Ciśnienie</th>
+    </tr>
+    @for (pomiar of pomiary; track pomiar.data) {
+      <tr>
+        <td>{{ pomiar.data }}</td>
+        <td>{{ pomiar.temperatura }}</td>
+        <td>{{ pomiar.wilgotnosc }}</td>
+        <td>{{ pomiar.cisnienie }}</td>
+      </tr>
+    }
+  </table>
+} @else {
+  <p>Brak danych dla tej lokalizacji.</p>
+}
