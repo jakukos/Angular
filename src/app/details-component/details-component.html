@@ -1,22 +1,52 @@
 <h2>Dane meteorologiczne – lokalizacja {{ id }}</h2>
 
 @if (pomiary.length > 0) {
-  <table>
-    <tr>
-      <th>Data</th>
-      <th>Temperatura</th>
-      <th>Wilgotność</th>
-      <th>Ciśnienie</th>
-    </tr>
-    @for (pomiar of pomiary; track pomiar.data) {
-      <tr>
-        <td>{{ pomiar.data }}</td>
-        <td>{{ pomiar.temperatura }}</td>
-        <td>{{ pomiar.wilgotnosc }}</td>
-        <td>{{ pomiar.cisnienie }}</td>
-      </tr>
-    }
-  </table>
+  @if (wariant === 1) {
+    <mat-card appearance="outlined">
+      <table mat-table [dataSource]="pomiary">
+        <ng-container matColumnDef="data">
+          <th mat-header-cell *matHeaderCellDef>Data</th>
+          <td mat-cell *matCellDef="let pomiar">{{ pomiar.data }}</td>
+        </ng-container>
+        <ng-container matColumnDef="temperatura">
+          <th mat-header-cell *matHeaderCellDef>Temperatura [°C]</th>
+          <td mat-cell *matCellDef="let pomiar">{{ pomiar.temperatura }}</td>
+        </ng-container>
+        <ng-container matColumnDef="wilgotnosc">
+          <th mat-header-cell *matHeaderCellDef>Wilgotność [%]</th>
+          <td mat-cell *matCellDef="let pomiar">{{ pomiar.wilgotnosc }}</td>
+        </ng-container>
+        <ng-container matColumnDef="cisnienie">
+          <th mat-header-cell *matHeaderCellDef>Ciśnienie [hPa]</th>
+          <td mat-cell *matCellDef="let pomiar">{{ pomiar.cisnienie }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="kolumny"></tr>
+        <tr mat-row *matRowDef="let row; columns: kolumny"></tr>
+      </table>
+    </mat-card>
+  } @else {
+    <div class="karty">
+      @for (pomiar of pomiary; track pomiar.data) {
+        <mat-card appearance="raised">
+          <mat-card-header>
+            <mat-icon mat-card-avatar>thermostat</mat-icon>
+            <mat-card-title>{{ pomiar.data }}</mat-card-title>
+            <mat-card-subtitle>{{ pomiar.temperatura }} °C</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <p>Wilgotność: {{ pomiar.wilgotnosc }} %</p>
+            <p>Ciśnienie: {{ pomiar.cisnienie }} hPa</p>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  }
 } @else {
   <p>Brak danych dla tej lokalizacji.</p>
 }
+
+<a [matButton]="wariant === 1 ? 'outlined' : 'filled'" routerLink="/">
+  <mat-icon>arrow_back</mat-icon>
+  Powrót do listy
+</a>

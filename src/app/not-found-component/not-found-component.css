@@ -1,0 +1,11 @@
+mat-card {
+  max-width: 500px;
+  margin: 16px;
+}
+
+.wariant2 [mat-card-avatar] {
+  font-size: 40px;
+  width: 40px;
+  height: 40px;
+  color: var(--mat-sys-error);
+}

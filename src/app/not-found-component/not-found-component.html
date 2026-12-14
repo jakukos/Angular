@@ -1,2 +1,16 @@
-<h2>Błąd</h2>
-<p>Dany adres nie istnieje <strong>{{ url }}</strong></p>
+<mat-card [appearance]="wariant === 1 ? 'outlined' : 'raised'" [class.wariant2]="wariant === 2">
+  <mat-card-header>
+    <mat-icon mat-card-avatar>{{ wariant === 1 ? 'error_outline' : 'report' }}</mat-icon>
+    <mat-card-title>Błąd 404</mat-card-title>
+    <mat-card-subtitle>Strona nie istnieje</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <p>Nie można otworzyć adresu URL: <strong>{{ url }}</strong></p>
+  </mat-card-content>
+  <mat-card-actions>
+    <a [matButton]="wariant === 1 ? 'outlined' : 'filled'" routerLink="/">
+      <mat-icon>home</mat-icon>
+      Strona główna
+    </a>
+  </mat-card-actions>
+</mat-card>

@@ -1,0 +1,19 @@
+:host {
+  display: block;
+  margin: 16px;
+}
+
+mat-card {
+  max-width: 600px;
+  margin-bottom: 16px;
+}
+
+.karty {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.karty mat-card {
+  width: 220px;
+}

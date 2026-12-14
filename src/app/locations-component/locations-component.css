@@ -1,0 +1,11 @@
+mat-card {
+  max-width: 500px;
+  margin: 16px;
+}
+
+.przyciski {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+}

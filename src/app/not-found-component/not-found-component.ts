@@ -1,8 +1,11 @@
 import { Component, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
-  imports: [],
+  imports: [RouterLink, MatCardModule, MatButtonModule, MatIconModule],
   selector: 'app-not-found-component',
   styleUrl: './not-found-component.css',
   templateUrl: './not-found-component.html',
@@ -10,4 +13,5 @@ import { Router } from '@angular/router';
 export class NotFoundComponent {
   private router = inject(Router);
   url: string = this.router.url;
+  wariant = 2;
 }
